@@ -51,6 +51,35 @@
       .ss-stagger > *:nth-child(2) { animation-delay: .07s; }
       .ss-stagger > *:nth-child(3) { animation-delay: .14s; }
       .ss-stagger > *:nth-child(4) { animation-delay: .21s; }
+      .ss-stagger > *:nth-child(5) { animation-delay: .28s; }
+      .ss-stagger > *:nth-child(6) { animation-delay: .35s; }
+      @keyframes ss-drawer-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: translateX(0); } }
+      @keyframes ss-back-in { from { opacity: 0; } to { opacity: 1; } }
+      /* Smooth page, menu and card motion, never gated on prefers-reduced-motion. */
+      #app > .hero, #app > section, #app > .wrap { animation: ss-fade-up .45s ease both; }
+      .card { transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+      .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+      .card-photo img { transition: transform .6s ease; }
+      .card:hover .card-photo img { transform: scale(1.04); }
+      .drawer.open .drawer-panel { animation: ss-drawer-in .35s ease both; }
+      .drawer.open .drawer-back { animation: ss-back-in .3s ease both; }
+      .drawer-panel a { transition: color .25s ease, padding-left .25s ease; }
+      .drawer-panel a:hover { color: var(--yellow); padding-left: .25rem; }
+      .btn, .main-nav a, .footer-links a, .back-link, .step-chip, .film-btn, .diamond-btn .diamond { transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .35s ease; }
+      .diamond-btn:hover .diamond { transform: rotate(45deg) scale(1.04); }
+      /* Mobile: keep header, About and footer centered with no side cut. */
+      html, body { overflow-x: clip; }
+      .header-inner { min-width: 0; }
+      .brand { min-width: 0; flex: none; }
+      @media (max-width: 400px) {
+        .brand .b1 { font-size: 1.12rem; }
+        .brand .b2 { font-size: .7rem; letter-spacing: .44em; }
+        .header-inner { gap: .5rem; }
+      }
+      @media (max-width: 899px) {
+        .about-copy { text-align: center; }
+        .about-copy h2, .about-copy h3 { text-align: center; }
+      }
 
       /* ---------- intro ---------- */
       .intro { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--coal); }
@@ -288,7 +317,6 @@
           <a href="/#how" data-nav="how">How It Works</a>
           <a href="/#quote" data-nav="quote">Get a Quote</a>
           <a href="/#contact" data-nav="contact">Contact</a>
-          <a href="/admin.html">Admin Panel</a>
         </nav>
       </div>
     </div>
@@ -298,7 +326,7 @@
         <div>
           <div class="footer-brand"><span class="b1">SWIFTSHIFT</span><span class="b2">MOVERS</span></div>
           <p>Home and office shifting, packed, loaded and moved with care.</p>
-          <p>By Interlinkz</p>
+          <p>By <a href="https://interlinkz.com" target="_blank" rel="noopener">Interlinkz</a></p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -325,7 +353,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        SwiftShift Movers by Interlinkz &middot; <a href="/admin.html" id="footer-admin-link">Admin Panel</a>
+        SwiftShift Movers by <a href="https://interlinkz.com" target="_blank" rel="noopener">Interlinkz</a>
       </div>
     </footer>
     <div class="toast-root" id="toast-root" aria-live="polite"></div>

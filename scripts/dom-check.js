@@ -232,7 +232,9 @@ async function main() {
   click(window, document.getElementById("menu-open-btn"));
   await waitFor(() => document.getElementById("drawer").classList.contains("open"), 2000, "drawer opens");
   const drawerText = (document.querySelector(".drawer-panel") || {}).textContent || "";
-  check("menu drawer lists About Us, Get a Quote, Contact and Admin Panel", drawerText.indexOf("About Us") !== -1 && drawerText.indexOf("Get a Quote") !== -1 && drawerText.indexOf("Contact") !== -1 && drawerText.indexOf("Admin Panel") !== -1);
+  check("menu drawer lists About Us, Get a Quote and Contact, with no Admin Panel entry", drawerText.indexOf("About Us") !== -1 && drawerText.indexOf("Get a Quote") !== -1 && drawerText.indexOf("Contact") !== -1 && drawerText.indexOf("Admin Panel") === -1);
+  const interlinkzLinks = Array.from(document.querySelectorAll('footer a[href="https://interlinkz.com"]'));
+  check("footer has two Interlinkz links to https://interlinkz.com", interlinkzLinks.length === 2, "found " + interlinkzLinks.length);
 
   check("no jsdom errors were recorded", dom.errors.length === 0, dom.errors.join("; "));
 

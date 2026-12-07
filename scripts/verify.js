@@ -35,7 +35,8 @@ async function main() {
 
   const home = await req("/");
   check("home page loads", home.status === 200 && home.text.indexOf('id="app"') !== -1 && home.text.indexOf('src="/app.js"') !== -1, "status " + home.status);
-  check("home page has Admin Panel link", home.text.indexOf("Admin Panel") !== -1);
+  check("home page has no Admin Panel link (separate link only)", home.text.indexOf("Admin Panel") === -1 && home.text.indexOf("/admin.html") === -1);
+  check("home page footer links Interlinkz to https://interlinkz.com", (home.text.match(/href="https:\/\/interlinkz\.com"/g) || []).length >= 2);
   check("home page has no cart or checkout", home.text.toLowerCase().indexOf("checkout") === -1 && home.text.toLowerCase().indexOf("add to bag") === -1);
   check("home page has no em dash", home.text.indexOf("—") === -1);
 

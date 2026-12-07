@@ -20,7 +20,7 @@ The landing page has 7 sections in order:
 4. About Us, "We Move Your World With Care", with the About film visible in the section
 5. Customer Testimonials, "What Our Clients Say", 3 cards, clearly marked as sample placeholder quotes
 6. Get a Quote Form, yellow panel "Get a Free Quote": Name, Phone, Moving From, Moving To, Moving Date, Service Type
-7. Contact, "Get in Touch" message form, footer with newsletter signup, Admin Panel link and Interlinkz branding
+7. Contact, "Get in Touch" message form, footer with newsletter signup and Interlinkz branding links (By Interlinkz and the bottom strip both link to https://interlinkz.com). No Admin Panel link anywhere on the site; the Admin Panel lives only at its separate link /admin.html
 
 Every service has a full detail page (big photo, 3 picture gallery,
 its own film, includes list, step links, Get a Quote with that
