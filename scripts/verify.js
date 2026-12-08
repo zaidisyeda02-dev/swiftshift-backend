@@ -39,6 +39,9 @@ async function main() {
   check("home page footer links Interlinkz to https://interlinkz.com", (home.text.match(/href="https:\/\/interlinkz\.com"/g) || []).length >= 2);
   check("home page has no cart or checkout", home.text.toLowerCase().indexOf("checkout") === -1 && home.text.toLowerCase().indexOf("add to bag") === -1);
   check("home page has no em dash", home.text.indexOf("—") === -1);
+  check("header, content and footer share 24px side padding", home.text.indexOf(".wrap { max-width: 72rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }") !== -1 && home.text.indexOf(".header-inner { display: flex; align-items: center; gap: .75rem; padding-top: .65rem; padding-bottom: .65rem; }") !== -1 && home.text.indexOf(".footer-inner { display: grid; gap: 2rem; padding-top: 2.6rem; padding-bottom: 2.6rem; }") !== -1);
+  const appJs = await req("/app.js");
+  check("film player has no sound controls (play and pause only)", appJs.status === 200 && appJs.text.indexOf("data-film-sound") === -1 && appJs.text.indexOf("data-film-volume") === -1 && appJs.text.indexOf("Sound On") === -1);
 
   const adminPage = await req("/admin.html");
   check("admin page loads", adminPage.status === 200 && adminPage.text.indexOf("Admin Panel") !== -1, "status " + adminPage.status);

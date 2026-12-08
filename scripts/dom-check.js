@@ -119,6 +119,7 @@ async function main() {
   check("home shows the 4 How It Works steps", ["Book a Quote", "We Pack and Load", "Safe Transport", "Unpack and Settle In"].every((n) => document.getElementById("app").textContent.indexOf(n) !== -1));
   check("home shows 4 step diamonds", document.querySelectorAll("[data-open-step]").length >= 4, "found " + document.querySelectorAll("[data-open-step]").length);
   check("home shows the About film in the About section", !!document.querySelector('#about [data-film="about"] video') && document.querySelector('#about [data-film="about"] source').getAttribute("type") === "video/mp4");
+  check("film player has play and pause only, no sound button or volume slider", !!document.querySelector("[data-film-play]") && !document.querySelector("[data-film-sound]") && !document.querySelector("[data-film-volume]"));
   check("home shows the 3 sample testimonials marked as placeholders", document.getElementById("app").textContent.indexOf("sample placeholder quotes") !== -1 && document.getElementById("app").textContent.indexOf("handled everything with absolute care") !== -1);
   check("home shows the quote form", !!document.getElementById("quote-form"));
   check("quote form service dropdown lists all 4 services", document.querySelectorAll("#q-service option").length === 4, "found " + document.querySelectorAll("#q-service option").length);
