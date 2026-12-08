@@ -54,27 +54,12 @@ byte-identical to the Muse artifact photos, because matching stock
 photos and frames were sourced for this rebuild instead.
 
 The 5 films use real stock footage (Pexels and Mixkit) for the same
-subjects as the canonical site films. Each MP4 carries its OWN
-distinct synthesized soundtrack inside the file, composed with
-`scripts/make-soundtracks.py`. Each film is declared as video/mp4
-with a typed source, a poster, play and pause, Sound On and Off
-(Sound On unmutes and starts the film) and a volume slider that
-defaults to 80 percent.
-
-Measured on the final MP4 files, 2026-11-22 (audio extracted and
-measured after AAC encoding):
-
-| Film | Duration | Soundtrack | RMS | Peak | Energy 400 to 2000 Hz | Below 150 Hz |
-|---|---|---|---|---|---|---|
-| About | 13.1 s | Calm track | -15.1 dB | -2.4 dB | 96.4% | 0.02% |
-| Home Shifting | 6.9 s | Friendly light track | -15.0 dB | -2.5 dB | 84.2% | 0.08% |
-| Office Shifting | 14.0 s | Calm professional track | -15.0 dB | -3.8 dB | 86.0% | 0.00% |
-| Packing and Unpacking | 11.3 s | Warm steady rhythm | -15.0 dB | -1.3 dB | 96.7% | 0.05% |
-| Loading and Transport | 7.8 s | Road feel track | -15.0 dB | -2.5 dB | 97.1% | 0.03% |
-
-A headless check cannot hear audio, so audibility rests on these
-measured numbers plus verified unmuted state. The owner should
-listen to each film herself to confirm the tracks sound distinct.
+subjects as the canonical site films. On 2026-12-08 the owner
+ordered the video sound removed: every film has its audio track
+stripped (video stream copy, verified with ffprobe, one h264 video
+stream and no audio stream), and the player has play and pause
+only, with no Sound On or Off button and no volume slider. Each
+film is declared as video/mp4 with a typed source and a poster.
 
 ## Backend
 
