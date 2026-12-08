@@ -153,11 +153,11 @@ function goHome(anchor) {
 
 /* ---------- films ---------- */
 var FILMS = {
-  about: { src: "/videos/film-about.mp4", poster: "/images/poster-about.jpg", name: "About film: movers loading a truck", track: "Calm track" },
-  home: { src: "/videos/film-home.mp4", poster: "/images/poster-home.jpg", name: "Home Shifting film", track: "Friendly light track" },
-  office: { src: "/videos/film-office.mp4", poster: "/images/poster-office.jpg", name: "Office Shifting film", track: "Calm professional track" },
-  packing: { src: "/videos/film-packing.mp4", poster: "/images/poster-packing.jpg", name: "Packing and Unpacking film", track: "Warm steady rhythm" },
-  loading: { src: "/videos/film-loading.mp4", poster: "/images/poster-loading.jpg", name: "Loading and Transport film", track: "Road feel track" }
+  about: { src: "/videos/film-about.mp4", poster: "/images/poster-about.jpg", name: "About film: movers loading a truck" },
+  home: { src: "/videos/film-home.mp4", poster: "/images/poster-home.jpg", name: "Home Shifting film" },
+  office: { src: "/videos/film-office.mp4", poster: "/images/poster-office.jpg", name: "Office Shifting film" },
+  packing: { src: "/videos/film-packing.mp4", poster: "/images/poster-packing.jpg", name: "Packing and Unpacking film" },
+  loading: { src: "/videos/film-loading.mp4", poster: "/images/poster-loading.jpg", name: "Loading and Transport film" }
 };
 var SERVICE_FILM = {
   "home-shifting": "home",
@@ -174,48 +174,20 @@ function filmHtml(key) {
     '<source src="' + f.src + '" type="video/mp4" /></video>' +
     '<div class="film-bar">' +
     '<button type="button" class="film-btn" data-film-play>Play</button>' +
-    '<button type="button" class="film-btn" data-film-sound>Sound On</button>' +
     '<span class="film-name">' + esc(f.name) + '</span>' +
-    '<label class="film-vol">Volume <input type="range" min="0" max="100" value="80" data-film-volume aria-label="Film volume" /></label>' +
     "</div>" +
-    '<p class="film-note">Stock atmosphere footage. Soundtrack: ' + esc(f.track) + ', inside the film.</p></div>';
+    '<p class="film-note">Stock atmosphere footage.</p></div>';
 }
 
 function wireFilms(scope) {
   scope.querySelectorAll("[data-film]").forEach(function (box) {
     var video = box.querySelector("[data-film-video]");
     var playBtn = box.querySelector("[data-film-play]");
-    var soundBtn = box.querySelector("[data-film-sound]");
-    var vol = box.querySelector("[data-film-volume]");
     if (!video) return;
-    video.volume = 0.8;
     video.addEventListener("play", function () { playBtn.textContent = "Pause"; });
     video.addEventListener("pause", function () { playBtn.textContent = "Play"; });
     playBtn.addEventListener("click", function () {
       if (video.paused) { video.play(); } else { video.pause(); }
-    });
-    soundBtn.addEventListener("click", function () {
-      if (video.muted) {
-        video.muted = false;
-        if (video.volume === 0) { video.volume = 0.8; vol.value = 80; }
-        soundBtn.textContent = "Sound Off";
-        if (video.paused) video.play();
-      } else {
-        video.muted = true;
-        soundBtn.textContent = "Sound On";
-      }
-    });
-    vol.addEventListener("input", function () {
-      video.volume = Number(vol.value) / 100;
-      if (video.volume > 0 && video.muted) {
-        video.muted = false;
-        soundBtn.textContent = "Sound Off";
-        if (video.paused) video.play();
-      }
-      if (video.volume === 0) {
-        video.muted = true;
-        soundBtn.textContent = "Sound On";
-      }
     });
   });
 }
