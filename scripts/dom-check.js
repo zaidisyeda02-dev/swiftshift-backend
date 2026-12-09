@@ -118,6 +118,15 @@ async function main() {
   check("home shows all 4 services", serviceNames.every((n) => document.getElementById("app").textContent.indexOf(n) !== -1));
   check("home shows the 4 How It Works steps", ["Book a Quote", "We Pack and Load", "Safe Transport", "Unpack and Settle In"].every((n) => document.getElementById("app").textContent.indexOf(n) !== -1));
   check("home shows 4 step diamonds", document.querySelectorAll("[data-open-step]").length >= 4, "found " + document.querySelectorAll("[data-open-step]").length);
+  const tiles = Array.from(document.querySelectorAll(".steps-row .diamond-btn"));
+  check("all 4 step tiles reserve the diamond's full size and show Step details clear of the tip",
+    tiles.length === 4 && tiles.every((t) =>
+      t.tagName === "BUTTON" &&
+      !!t.querySelector(".diamond-box .diamond .diamond-in .num") &&
+      !!t.querySelector(".diamond-box .diamond .diamond-in .nm") &&
+      (t.querySelector(".step-open") || {}).textContent === "Step details" &&
+      !t.querySelector(".diamond-box .step-open")),
+    "tiles " + tiles.length);
   check("home shows the About film in the About section", !!document.querySelector('#about [data-film="about"] video') && document.querySelector('#about [data-film="about"] source').getAttribute("type") === "video/mp4");
   check("film player has play and pause only, no sound button or volume slider", !!document.querySelector("[data-film-play]") && !document.querySelector("[data-film-sound]") && !document.querySelector("[data-film-volume]"));
   check("home shows the 3 sample testimonials marked as placeholders", document.getElementById("app").textContent.indexOf("sample placeholder quotes") !== -1 && document.getElementById("app").textContent.indexOf("handled everything with absolute care") !== -1);
@@ -154,10 +163,14 @@ async function main() {
   const stepIds = ["book-a-quote", "we-pack-and-load", "safe-transport", "unpack-and-settle-in"];
   const stepNames = ["Book a Quote", "We Pack and Load", "Safe Transport", "Unpack and Settle In"];
   for (let i = 0; i < stepIds.length; i++) {
-    const diamond = document.querySelector('[data-open-step="' + stepIds[i] + '"]');
+    const diamond = document.querySelector('.steps-row [data-open-step="' + stepIds[i] + '"]');
     check("home has a diamond for step " + stepIds[i], !!diamond);
     if (!diamond) continue;
-    click(window, diamond);
+    // Tap different parts of the tile: the Step details label on even
+    // steps, the diamond itself on odd steps. The whole tile is one
+    // button, so either tap must open the step detail page.
+    const tapTarget = i % 2 === 0 ? diamond.querySelector(".step-open") : diamond.querySelector(".diamond");
+    click(window, tapTarget || diamond);
     await waitFor(() => document.getElementById("app").textContent.indexOf("What happens") !== -1, 3000, "step page for " + stepIds[i]);
     const appText = document.getElementById("app").textContent;
     check("step detail page opens in full for " + stepNames[i], appText.indexOf(stepNames[i]) !== -1 && appText.indexOf("What happens") !== -1 && appText.indexOf("Related service") !== -1 && !!document.querySelector(".detail-banner img"));
