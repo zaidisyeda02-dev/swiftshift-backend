@@ -209,8 +209,12 @@ function serviceCard(s) {
 }
 
 function diamondHtml(st) {
-  return '<button type="button" class="diamond-btn" data-open-step="' + esc(st.id) + '">' +
-    '<span class="diamond"><span class="diamond-in"><span class="num">' + esc(st.number) + '</span><span class="nm">' + esc(st.name) + "</span></span></span>" +
+  /* The whole tile is one button: tapping the diamond, the step text
+     or the Step details label opens the step detail page. The
+     diamond-box reserves the diamond's full rotated size so the
+     bottom tip never covers the label. */
+  return '<button type="button" class="diamond-btn" data-open-step="' + esc(st.id) + '" aria-label="Step ' + esc(st.number) + " " + esc(st.name) + ', open step details">' +
+    '<span class="diamond-box"><span class="diamond"><span class="diamond-in"><span class="num">' + esc(st.number) + '</span><span class="nm">' + esc(st.name) + "</span></span></span></span>" +
     '<span class="step-open">Step details</span></button>';
 }
 

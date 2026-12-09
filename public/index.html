@@ -176,8 +176,12 @@
       .steps-row { display: grid; gap: 1.4rem; justify-items: center; }
       @media (min-width: 700px) { .steps-row { grid-template-columns: repeat(2, 1fr); } }
       @media (min-width: 1000px) { .steps-row { grid-template-columns: repeat(4, 1fr); } }
-      .diamond-btn { background: none; border: none; padding: .4rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; color: var(--white); }
-      .diamond { width: 9.2rem; height: 9.2rem; background: var(--yellow); transform: rotate(45deg); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0, 0, 0, .4); }
+      .diamond-btn { background: none; border: none; padding: .4rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; color: var(--white); cursor: pointer; }
+      /* Reserve the diamond's full rotated size (9.2rem square, about
+         13.02rem corner to corner) so its bottom tip can never overlap
+         the Step details label below it. */
+      .diamond-box { width: 13.02rem; height: 13.02rem; display: flex; align-items: center; justify-content: center; flex: none; }
+      .diamond { width: 9.2rem; height: 9.2rem; background: var(--yellow); transform: rotate(45deg); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0, 0, 0, .4); flex: none; }
       .diamond-in { transform: rotate(-45deg); text-align: center; color: var(--ink); font-family: var(--head); padding: 0 .4rem; }
       .diamond-in .num { display: block; font-size: 1.7rem; font-weight: 900; line-height: 1; }
       .diamond-in .nm { display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; margin-top: .3rem; line-height: 1.25; }
