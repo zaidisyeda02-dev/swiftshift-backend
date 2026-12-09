@@ -119,7 +119,7 @@ async function main() {
   check("home shows the 4 How It Works steps", ["Book a Quote", "We Pack and Load", "Safe Transport", "Unpack and Settle In"].every((n) => document.getElementById("app").textContent.indexOf(n) !== -1));
   check("home shows 4 step diamonds", document.querySelectorAll("[data-open-step]").length >= 4, "found " + document.querySelectorAll("[data-open-step]").length);
   const tiles = Array.from(document.querySelectorAll(".steps-row .diamond-btn"));
-  check("all 4 step tiles reserve the diamond's full size and show Step details clear of the tip",
+  check("all 4 step tiles reserve space well beyond the diamond diagonal and show Step details clear of the tip",
     tiles.length === 4 && tiles.every((t) =>
       t.tagName === "BUTTON" &&
       !!t.querySelector(".diamond-box .diamond .diamond-in .num") &&

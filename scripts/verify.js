@@ -34,7 +34,8 @@ async function main() {
   check("health endpoint", health.status === 200 && health.json && health.json.ok === true && health.json.app === "swiftshift-backend", health.text.slice(0, 100));
 
   const home = await req("/");
-  check("home page loads", home.status === 200 && home.text.indexOf('id="app"') !== -1 && home.text.indexOf('src="/app.js"') !== -1, "status " + home.status);
+  check("home page loads", home.status === 200 && home.text.indexOf('id="app"') !== -1 && home.text.indexOf('src="/app.js?v=20261209c"') !== -1, "status " + home.status);
+  check("home page cache-busts app.js with a version query", home.text.indexOf('src="/app.js?v=20261209c"') !== -1 && home.text.indexOf('src="/app.js"') === -1);
   check("home page has no Admin Panel link (separate link only)", home.text.indexOf("Admin Panel") === -1 && home.text.indexOf("/admin.html") === -1);
   check("home page footer links Interlinkz to https://interlinkz.com", (home.text.match(/href="https:\/\/interlinkz\.com"/g) || []).length >= 2);
   check("home page has no cart or checkout", home.text.toLowerCase().indexOf("checkout") === -1 && home.text.toLowerCase().indexOf("add to bag") === -1);
@@ -42,8 +43,11 @@ async function main() {
   check("header, content and footer share 24px side padding", home.text.indexOf(".wrap { max-width: 72rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }") !== -1 && home.text.indexOf(".header-inner { display: flex; align-items: center; gap: .75rem; padding-top: .65rem; padding-bottom: .65rem; }") !== -1 && home.text.indexOf(".footer-inner { display: grid; gap: 2rem; padding-top: 2.6rem; padding-bottom: 2.6rem; }") !== -1);
   const appJs = await req("/app.js");
   check("film player has no sound controls (play and pause only)", appJs.status === 200 && appJs.text.indexOf("data-film-sound") === -1 && appJs.text.indexOf("data-film-volume") === -1 && appJs.text.indexOf("Sound On") === -1);
-  check("step diamond reserves its full rotated size so the tip cannot cover Step details",
-    home.text.indexOf(".diamond-box { width: 13.02rem; height: 13.02rem;") !== -1);
+  check("step diamond box is much bigger than the diagonal so the tip cannot cover Step details",
+    home.text.indexOf(".diamond-box { width: 11.5rem; height: 11.5rem;") !== -1 &&
+    home.text.indexOf(".diamond { width: 6rem; height: 6rem;") !== -1 &&
+    home.text.indexOf(".diamond-box { width: 16rem; height: 16rem; }") !== -1 &&
+    home.text.indexOf(".diamond { width: 9rem; height: 9rem; }") !== -1);
   check("whole step tile is one clickable button with Step details label",
     appJs.text.indexOf('class="diamond-btn" data-open-step=') !== -1 &&
     appJs.text.indexOf('<span class="diamond-box"><span class="diamond">') !== -1 &&
